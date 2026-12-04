@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sharmilaa B | IoT &amp; Robotics Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+:root{
+  --bg:#f8fafc; 
+  --bg-grid:rgba(15, 23, 42, 0.04);
+  --card:rgba(255, 255, 255, 0.85); /* Slight transparency to show bg */
+  --border:#e2e8f0;
+  --text:#0f172a; 
+  --muted:#475569;
+  --accent:#2563eb; 
+  --accent2:#8b5cf6;
+  --radius:16px;
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.05), 0 2px 4px -2px rgb(0 0 0 / 0.05);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.05), 0 4px 6px -4px rgb(0 0 0 / 0.05);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+
+/* =========================================
+   BACKGROUND (GRID + ANIMATED COLORS + IOT)
+   ========================================= */
+body{
+  font-family:'Inter',system-ui,-apple-system,sans-serif;
+  background-color:var(--bg);
+  background-image:
+    linear-gradient(var(--bg-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--bg-grid) 1px, transparent 1px);
+  background-size: 40px 40px;
+  color:var(--text);
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+  position:relative;
+}
+
+/* Background Container */
+.bg-container {
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Animated Multi-Color Blobs */
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  will-change: transform, opacity;
+  animation: pulseColor 8s infinite alternate ease-in-out, floatBlob 20s infinite alternate ease-in-out;
+}
+
+.blob-1 {
+  top: -10%; left: -10%; width: 50vw; height: 50vw;
+  background: rgba(56, 189, 248, 0.2); /* Light Blue */
+}
+.blob-2 {
+  bottom: -10%; right: -10%; width: 45vw; height: 45vw;
+  background: rgba(167, 139, 250, 0.2); /* Light Purple */
+  animation-delay: -2s, -5s;
+}
+.blob-3 {
+  top: 40%; left: 40%; width: 35vw; height: 35vw;
+  background: rgba(244, 114, 182, 0.15); /* Light Pink */
+  animation-delay: -4s, -10s;
+}
+.blob-4 {
+  top: -20%; right: 10%; width: 40vw; height: 40vw;
+  background: rgba(52, 211, 153, 0.15); /* Light Teal/Green */
+  animation-delay: -6s, -15s;
+}
+
+@keyframes pulseColor {
+  0% { opacity: 0.2; }
+  100% { opacity: 0.8; }
+}
+@keyframes floatBlob {
+  0% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(40px, -30px) scale(1.1); }
+  100% { transform: translate(-20px, 40px) scale(0.9); }
+}
+
+/* Floating IoT Symbols */
+.iot-icon {
+  position: absolute;
+  opacity: 0.06;
+  fill: var(--accent);
+  animation: floatIcon 15s infinite linear;
+}
+.iot-icon:nth-child(5) { top: 15%; left: 10%; width: 60px; animation-duration: 18s; }
+.iot-icon:nth-child(6) { top: 70%; right: 15%; width: 80px; animation-duration: 25s; animation-direction: reverse; fill: var(--accent2); }
+.iot-icon:nth-child(7) { top: 40%; right: 8%; width: 50px; animation-duration: 20s; fill: #10b981; }
+.iot-icon:nth-child(8) { bottom: 20%; left: 15%; width: 70px; animation-duration: 22s; animation-direction: reverse; }
+
+@keyframes floatIcon {
+  0% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-30px) rotate(10deg); }
+  100% { transform: translateY(0) rotate(0deg); }
+}
+
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+section{padding:80px 0; position:relative; z-index:1;}
+a{color:inherit;text-decoration:none}
+
+/* ---------- NAV ---------- */
+.nav{position:sticky;top:0;z-index:100;background:rgba(248,250,252,.85);backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
+.nav-inner{max-width:1080px;margin:0 auto;padding:13px 22px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-weight:800;font-size:1.15rem;letter-spacing:-.02em}
+.logo span{color:var(--accent)}
+.nav-links{display:flex;gap:26px;list-style:none;font-size:.88rem;font-weight:600}
+.nav-links a{color:var(--muted);transition:color .2s}
+.nav-links a:hover{color:var(--accent)}
+.nav-toggle{display:none;background:none;border:1px solid var(--border);color:var(--text);font-size:1.2rem;padding:5px 11px;border-radius:8px;cursor:pointer}
+@media(max-width:820px){
+  .nav-toggle{display:block}
+  .nav-links{position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:var(--card);border-bottom:1px solid var(--border);max-height:0;overflow:hidden;transition:max-height .3s ease;box-shadow:var(--shadow-md);backdrop-filter:blur(20px)}
+  .nav-links.open{max-height:420px}
+  .nav-links li{border-top:1px solid var(--border)}
+  .nav-links a{display:block;padding:13px 22px}
+}
+
+/* ---------- HERO / COVER PAGE WITH PHOTO ---------- */
+.hero{padding:100px 0 80px;position:relative}
+.hero-inner{display:flex;gap:44px;align-items:center;max-width:920px;margin:0 auto;text-align:left}
+.hero-text{flex:1;min-width:0}
+.hero-text .eyebrow{margin-left:0}
+.hero-text .lead{margin-left:0;margin-right:0}
+.hero-text .hero-actions{justify-content:flex-start}
+
+.hero-photo{
+  width:210px;height:210px;flex-shrink:0;border-radius:50%;padding:4px;
+  background:linear-gradient(100deg,var(--accent),var(--accent2));
+  box-shadow:0 10px 30px rgba(37,99,235,.2);
+  position:relative; transition: transform .3s ease;
+}
+.hero-photo:hover { transform: scale(1.03); }
+.hero-photo-inner{
+  width:100%;height:100%;border-radius:50%;overflow:hidden;position:relative;
+  background:var(--card);display:flex;align-items:center;justify-content:center;
+}
+.photo-fallback{
+  position:absolute;font-size:2.6rem;font-weight:800;color:var(--accent);
+  letter-spacing:.02em;z-index:0;
+}
+.hero-photo-inner img{
+  position:relative;z-index:1;width:100%;height:100%;object-fit:cover;
+  object-position: 50% 25%; 
+  display:block;
+}
+
+@media(max-width:720px){
+  .hero-inner{flex-direction:column;text-align:center;gap:26px}
+  .hero-text{text-align:center}
+  .hero-text .lead{margin-left:auto;margin-right:auto}
+  .hero-text .hero-actions{justify-content:center}
+  .hero-photo{width:160px;height:160px}
+  .photo-fallback{font-size:2rem}
+}
+
+.eyebrow{display:inline-block;font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);border:1px solid rgba(37,99,235,.3);background:rgba(37,99,235,.08);padding:5px 13px;border-radius:100px;margin-bottom:22px;font-weight:700; backdrop-filter: blur(4px);}
+.hero h1{font-size:clamp(2.1rem,5.2vw,3.5rem);line-height:1.13;letter-spacing:-.03em;font-weight:800;margin-bottom:14px;color:var(--text)}
+.hero h1 span{background:linear-gradient(100deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero .role{font-size:clamp(.98rem,2.1vw,1.18rem);color:var(--muted);font-weight:600;margin-bottom:20px}
+.hero .lead{max-width:640px;color:var(--muted);font-size:.96rem;margin-bottom:32px;margin-left:auto;margin-right:auto}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:46px;justify-content:center}
+.btn{padding:11px 24px;border-radius:10px;font-weight:600;font-size:.9rem;transition:all .18s;display:inline-block;box-shadow:var(--shadow-sm)}
+.btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-md)}
+.btn-primary{background:linear-gradient(100deg,var(--accent),var(--accent2));color:#fff;}
+.btn-ghost{border:1px solid var(--border);color:var(--text);background:var(--card); backdrop-filter: blur(10px);}
+.btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;max-width:660px;margin:0 auto}
+.stat{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:15px 16px;text-align:center;box-shadow:var(--shadow-sm); transition:transform .2s; backdrop-filter: blur(10px);}
+.stat:hover{transform:translateY(-2px);box-shadow:var(--shadow-md)}
+.stat b{display:block;font-size:1.32rem;font-weight:800;color:var(--accent);letter-spacing:-.02em}
+.stat small{font-size:.72rem;color:var(--muted);text-transform:uppercase;font-weight:600;letter-spacing:.06em}
+@media(max-width:600px){.stats{grid-template-columns:repeat(2,1fr)}}
+
+/* ---------- HEADINGS ---------- */
+.sec-head{margin-bottom:40px}
+.sec-head .tag{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent2);font-weight:800}
+.sec-head h2{font-size:clamp(1.55rem,3.4vw,2.1rem);letter-spacing:-.025em;font-weight:800;margin-top:6px;color:var(--text)}
+.sec-head p{color:var(--muted);font-size:.9rem;margin-top:8px;max-width:620px}
+
+/* ---------- CARDS ---------- */
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:24px;transition:all .25s;box-shadow:var(--shadow-sm); backdrop-filter: blur(12px);}
+.card:hover{border-color:rgba(37,99,235,.4);transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+.card h3{font-size:1.02rem;font-weight:700;letter-spacing:-.01em;margin-bottom:5px;color:var(--text)}
+.card .meta{font-size:.76rem;color:var(--accent);font-weight:600;margin-bottom:11px;letter-spacing:.02em}
+.card p{font-size:.87rem;color:var(--muted)}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1.55fr 1fr;gap:26px;align-items:start}
+.about-grid p{color:var(--muted);font-size:.93rem;margin-bottom:14px}
+.about-grid strong{color:var(--text);font-weight:600}
+.info-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow-sm); backdrop-filter: blur(12px);}
+.info-card h4{font-size:.74rem;letter-spacing:.13em;text-transform:uppercase;color:var(--accent2);margin-bottom:14px;font-weight:800}
+.info-row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px dashed var(--border);font-size:.84rem}
+.info-row:last-child{border:none}
+.info-row span:first-child{color:var(--muted)}
+.info-row span:last-child{font-weight:600;text-align:right;color:var(--text)}
+@media(max-width:820px){.about-grid{grid-template-columns:1fr}}
+
+/* SKILLS TABLE */
+.skills-table{width:100%;border-collapse:collapse;font-size:.86rem;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-sm); backdrop-filter: blur(12px);}
+.skills-table th,.skills-table td{padding:14px 18px;text-align:left;border-bottom:1px solid var(--border);vertical-align:top}
+.skills-table th{font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);font-weight:800;background:rgba(248,250,252,0.6);}
+.skills-table td:first-child{font-weight:700;color:var(--text);white-space:nowrap;width:180px}
+.skills-table td:last-child{color:var(--muted);font-weight:500}
+.skills-table tr:last-child td{border-bottom:none}
+.skills-table tr:hover td{background:rgba(248,250,252,0.8)}
+@media(max-width:600px){
+  .skills-table td:first-child{width:auto;white-space:normal}
+  .skills-table th,.skills-table td{padding:11px 13px;font-size:.8rem}
+}
+
+/* PROJECTS */
+.sub-head{font-size:.95rem;font-weight:800;color:var(--accent2);margin:44px 0 20px;letter-spacing:.01em;display:flex;align-items:center;gap:11px}
+.sub-head::after{content:"";flex:1;height:1px;background:var(--border)}
+
+/* PROJECT BLOCKS */
+.proj-block{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:26px;margin-bottom:18px;transition:all .25s;box-shadow:var(--shadow-sm); backdrop-filter: blur(12px);}
+.proj-block:hover{border-color:rgba(37,99,235,.4);transform:translateY(-2px);box-shadow:var(--shadow-md)}
+.proj-block h3{font-size:1.05rem;font-weight:700;margin-bottom:4px;letter-spacing:-.01em;color:var(--text)}
+.proj-block .meta{font-size:.76rem;color:var(--accent);font-weight:600;margin-bottom:11px}
+.proj-block p{font-size:.87rem;color:var(--muted);margin-bottom:14px}
+
+/* CHIPS / BADGES */
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{font-size:.75rem;padding:5px 11px;border-radius:100px;background:#eff6ff;border:1px solid #bfdbfe;color:#1d4ed8;font-weight:600}
+.chip.alt{background:#f5f3ff;border:1px solid #ddd6fe;color:#6d28d9}
+.badge{font-size:.63rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:4px 9px;border-radius:6px;background:#f5f3ff;border:1px solid #ddd6fe;color:#6d28d9}
+
+/* TIMELINE */
+.timeline{position:relative;padding-left:28px}
+.timeline::before{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--accent),var(--accent2),transparent)}
+.tl-item{position:relative;margin-bottom:26px}
+.tl-item::before{content:"";position:absolute;left:-26px;top:8px;width:11px;height:11px;border-radius:50%;background:var(--bg);border:2px solid var(--accent);box-shadow:0 0 0 4px var(--bg)}
+.tl-item h3{font-size:.98rem;font-weight:700;margin-bottom:2px;color:var(--text)}
+.tl-item .where{font-size:.84rem;color:var(--accent);font-weight:700;margin-bottom:9px}
+.tl-item ul{list-style:none;font-size:.86rem;color:var(--muted)}
+.tl-item li{padding-left:16px;position:relative;margin-bottom:6px}
+.tl-item li::before{content:"▸";position:absolute;left:0;color:var(--accent);font-size:.75rem}
+
+/* SIMPLE LIST GRID */
+.list-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.mini{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px 20px;font-size:.86rem;box-shadow:var(--shadow-sm);transition:all .2s; backdrop-filter: blur(12px);}
+.mini:hover{transform:translateY(-2px);box-shadow:var(--shadow-md);border-color:var(--accent)}
+.mini b{display:block;font-weight:700;margin-bottom:3px;font-size:.9rem;color:var(--text)}
+.mini span{color:var(--muted);font-size:.8rem;font-weight:500}
+
+/* CONTACT */
+.contact{text-align:center;background:var(--card);border:1px solid var(--border);border-radius:20px;padding:56px 26px;box-shadow:var(--shadow-md); backdrop-filter: blur(12px);}
+.contact h2{font-size:clamp(1.5rem,3.6vw,2rem);font-weight:800;letter-spacing:-.025em;margin-bottom:12px;color:var(--text)}
+.contact p{color:var(--muted);font-size:.92rem;margin-bottom:28px;max-width:520px;margin-left:auto;margin-right:auto}
+.contact-links{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+
+/* FOOTER */
+footer{border-top:1px solid var(--border);padding:26px 0;text-align:center;font-size:.8rem;color:var(--muted);font-weight:500; backdrop-filter: blur(12px);}
+
+/* REVEAL */
+.js .reveal{opacity:0;transform:translateY(22px);transition:opacity .55s ease,transform .55s ease}
+.js .reveal.visible{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none}}
+
+/* PRINT / PDF STYLES */
+@media print{
+  .bg-container, .nav, .hero-actions, .contact-links, footer{display:none!important}
+  body{background:#fff;color:#111;background-image:none;}
+  .hero{text-align:left;padding:0 0 30px}
+  .hero-inner{display:flex;flex-direction:row;text-align:left;gap:30px}
+  .hero-text .lead{margin-left:0}
+  .hero-text .hero-actions{display:none}
+  .hero h1 span{color:#2563eb; -webkit-text-fill-color:#2563eb}
+  .card,.info-card,.proj-block,.mini,.skills-table,.contact,.stat{background:#fff!important;border-color:#ccc!important;box-shadow:none!important;}
+  .chip{background:#eee;border-color:#ccc;color:#333}
+  .stats{display:flex;gap:10px}
+  .stat{background:#f6f6f6;border-color:#ddd}
+  .sec-head h2,.hero h1{color:#111}
+  .eyebrow{color:#2563eb;border-color:#2563eb;background:#eff6ff}
+  a{color:#111}
+  section{padding:30px 0;page-break-inside:avoid}
+  .hero-photo{box-shadow:none;background:#2563eb;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+
+<!-- =========================================
+     ANIMATED BACKGROUND & IOT SYMBOLS
+     ========================================= -->
+<div class="bg-container">
+  <!-- Pulsing/Floating Colors -->
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+  <div class="blob blob-4"></div>
+
+  <!-- IoT Symbols (SVGs) -->
+  <!-- Wi-Fi Symbol -->
+  <svg class="iot-icon" viewBox="0 0 24 24"><path d="M12 21a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm-4.2-5.4a1 1 0 0 1 0-1.4 7 7 0 0 1 8.4 0 1 1 0 1 1-1.4 1.4 5 5 0 0 0-5.6 0 1 1 0 0 1-1.4 0zm-3-3a1 1 0 0 1 0-1.4 11 11 0 0 1 14.4 0 1 1 0 1 1-1.4 1.4 9 9 0 0 0-11.6 0 1 1 0 0 1-1.4 0zm-3-3a1 1 0 0 1 0-1.4 15 15 0 0 1 20.4 0 1 1 0 1 1-1.4 1.4 13 13 0 0 0-17.6 0 1 1 0 0 1-1.4 0z"/></svg>
+  
+  <!-- CPU / Microchip Symbol -->
+  <svg class="iot-icon" viewBox="0 0 24 24"><path d="M15 2v2h-2V2h-2v2H9V2H7v2H5a2 2 0 0 0-2 2v2H1v2h2v2H1v2h2v2a2 2 0 0 0 2 2h2v2h2v-2h2v2h2v-2h2v2h2v-2h2a2 2 0 0 0 2-2v-2h2v-2h-2v-2h2V8h-2V6a2 2 0 0 0-2-2h-2V2h-2zM7 17V7h10v10H7z"/></svg>
+  
+  <!-- Cloud Symbol -->
+  <svg class="iot-icon" viewBox="0 0 24 24"><path d="M17.5 19a4.5 4.5 0 1 0 0-9h-1.2A6.5 6.5 0 0 0 4 11.5 4.5 4.5 0 0 0 5.5 19h12z"/></svg>
+  
+  <!-- Sensor / Antenna Symbol -->
+  <svg class="iot-icon" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-10 10c0 4.4 2.9 8.2 7 9.6v-2.1c-3.1-1.2-5-4-5-7.5 0-4.4 3.6-8 8-8s8 3.6 8 8c0 3.5-1.9 6.3-5 7.5v2.1c4.1-1.4 7-5.2 7-9.6A10 10 0 0 0 12 2zm0 4a6 6 0 0 0-6 6c0 2.6 1.7 4.8 4 5.6v-2.2c-1.2-.6-2-1.9-2-3.4 0-2.2 1.8-4 4-4s4 1.8 4 4c0 1.5-.8 2.8-2 3.4v2.2c2.3-.8 4-3 4-5.6a6 6 0 0 0-6-6zm0 4a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></svg>
+</div>
+
+<!-- ===== NAV ===== -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="#home" class="logo">Sharmilaa<span>.</span></a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">☰</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#research">Publications</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ===== COVER / HERO ===== -->
+<section id="home" class="hero">
+  <div class="wrap">
+    <div class="hero-inner">
+
+      <!-- YOUR PHOTO -->
+      <div class="hero-photo">
+        <div class="hero-photo-inner">
+          <span class="photo-fallback">SB</span>
+          <!-- Make sure your image is saved as 'profile.jpg' in the same folder -->
+          <img src="profile.jpg" alt="Sharmilaa B" onerror="this.style.display='none'">
+        </div>
+      </div>
+
+      <!-- TEXT -->
+      <div class="hero-text">
+        <span class="eyebrow">Portfolio · 2026</span>
+        <h1>Sharmilaa B</h1>
+        <p class="role">B.Tech CSE (IoT) · IoT &amp; Robotics Engineer · Edge AI &amp; Embedded Systems</p>
+        <p class="lead">
+          Building portable, intelligent systems that connect hardware and software —
+          from AI-powered intruder detection with live GPS alerts to aircraft cabin safety monitoring
+          and smart home automation.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#projects">Explore Projects</a>
+          <a class="btn btn-ghost" href="#contact">Contact Me</a>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- STATS -->
+    <div class="stats" style="margin-top:44px">
+      <div class="stat"><b>8.14</b><small>CGPA</small></div>
+      <div class="stat"><b>4</b><small>Publications</small></div>
+      <div class="stat"><b>8+</b><small>Projects</small></div>
+      <div class="stat"><b>1+ yr</b><small>Teaching</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ABOUT ===== -->
+<section id="about">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="tag">About Me</span>
+      <h2>Building smart, connected solutions</h2>
+    </div>
+    <div class="about-grid reveal">
+      <div>
+        <p>
+          I'm a <strong>B.Tech Computer Science graduate specialising in IoT</strong> with a strong
+          interest in embedded systems, edge AI, and real-time monitoring. My work focuses on taking
+          ideas from prototype to working system — integrating sensors, microcontrollers, and
+          intelligent models into devices that solve practical problems.
+        </p>
+        <p>
+          Alongside development, I've spent over a year <strong>teaching robotics and IoT</strong> to
+          school students at CodeBotix, and worked as an <strong>AI &amp; Computer teacher</strong> at
+          a CBSE school in Bangalore. That experience sharpened my ability to explain complex technical
+          concepts clearly — a skill that carries directly into documentation, collaboration, and
+          client-facing work.
+        </p>
+        <p>
+          I've also published research with <strong>IEEE and Springer</strong> on IoT-driven safety and
+          logistics systems, and completed a data analytics internship where I received the
+          <strong>Best Performer Award</strong>. I'm currently expanding into Generative AI while
+          looking for opportunities in IoT and robotics.
+        </p>
+      </div>
+      <div class="info-card">
+        <h4>Quick Info</h4>
+        <div class="info-row"><span>Location</span><span>Chennai, India</span></div>
+        <div class="info-row"><span>Open to</span><span>Bangalore, Chennai</span></div>
+        <div class="info-row"><span>Degree</span><span>B.Tech CSE (IoT)</span></div>
+        <div class="info-row"><span>Graduating</span><span>2026</span></div>
+        <div class="info-row"><span>Focus</span><span>IoT · Robotics · Edge AI</span></div>
+        <div class="info-row"><span>Status</span><span>Open to opportunities</span></div>
+        <div class="info-row"><span>Email</span><span>sharmilaasharmilaa11@gmail.com</span></div>
+        <div class="info-row"><span>Phone</span><span>+91 88078 11362</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SKILLS (Table) ===== -->
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="tag">Capabilities</span>
+      <h2>Technical Skills</h2>
+      <p>Hands-on experience across embedded hardware, software, and data.</p>
+    </div>
+    <div class="reveal">
+      <table class="skills-table">
+        <thead>
+          <tr><th>Category</th><th>Skills</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Programming</td><td>Python, SQL, Arduino (C/C++)</td></tr>
+          <tr><td>IoT &amp; Embedded</td><td>Arduino, ESP32, Sensor Integration, RFID, Wireless Modules, Telegram Bot API, GPS Modules</td></tr>
+          <tr><td>AI &amp; Data</td><td>Computer Vision, Random Forest, LSTM, Tableau, Power BI</td></tr>
+          <tr><td>Tools &amp; Design</td><td>VS Code, Arduino IDE, MS Excel, Figma, Adobe Photoshop</td></tr>
+          <tr><td>Soft Skills</td><td>Analytical Thinking, Problem-Solving, Communication, Mentoring, Creativity, Adaptability</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PROJECTS ===== -->
+<section id="projects">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="tag">Portfolio</span>
+      <h2>Projects</h2>
+      <p>Selected builds spanning IoT prototypes, edge AI systems, and data analytics.</p>
+    </div>
+
+    <h3 class="sub-head reveal">IoT &amp; Embedded Systems</h3>
+
+    <div class="reveal">
+      <div class="proj-block">
+        <h3>Portable AI + IoT Intruder Detection System <span class="badge" style="position:static;display:inline-block;margin-left:8px">IEEE</span></h3>
+        <div class="meta">2026 · Python · Computer Vision · GPS · Telegram API</div>
+        <p>
+          Built a portable, infrastructure-free intruder detection device using on-device computer
+          vision to detect human intrusion while filtering out false triggers from motion, animals,
+          and lighting. On detection, it captures an image and live GPS coordinates and pushes a
+          real-time alert to a Telegram bot — enabling remote monitoring from any smartphone.
+        </p>
+        <div class="chips">
+          <span class="chip">Edge AI</span>
+          <span class="chip">GPS</span>
+          <span class="chip">Telegram Bot</span>
+        </div>
+      </div>
+
+      <div class="proj-block">
+        <h3>Aircraft Cabin Safety Monitoring System <span class="badge" style="position:static;display:inline-block;margin-left:8px">IEEE</span></h3>
+        <div class="meta">2026 · Random Forest · LSTM · Simulation</div>
+        <p>
+          Developed a software-only IoT framework that predicts cabin hazards in real time, replacing
+          physical sensors with intelligent simulation. Achieved <strong>94% risk classification
+          accuracy</strong> using Random Forest and LSTM models, with an integrated emergency
+          response assistant.
+        </p>
+        <div class="chips">
+          <span class="chip">Machine Learning</span>
+          <span class="chip">LSTM</span>
+          <span class="chip">Safety Systems</span>
+        </div>
+      </div>
+
+      <div class="proj-block">
+        <h3>IoT-Driven RFID Authentication in Pharma Logistics <span class="badge" style="position:static;display:inline-block;margin-left:8px">Springer</span></h3>
+        <div class="meta">Research · RFID · Supply Chain Security</div>
+        <p>
+          Designed an RFID-based authentication framework for pharmaceutical logistics to ensure
+          product integrity and prevent counterfeiting across the supply chain. Published with
+          Springer.
+        </p>
+        <div class="chips">
+          <span class="chip">RFID</span>
+          <span class="chip">Authentication</span>
+          <span class="chip">Logistics</span>
+        </div>
+      </div>
+
+      <div class="proj-block">
+        <h3>Smart Kitchen Safety — IoT Gas Detection <span class="badge" style="position:static;display:inline-block;margin-left:8px">IEEE</span></h3>
+        <div class="meta">2024 · Gas Sensors · Automation</div>
+        <p>
+          Developed a smart exhaust fan system that continuously analyses gas concentration levels
+          in real time and automatically evacuates leaked gases, creating a safer culinary
+          environment. Published with IEEE.
+        </p>
+        <div class="chips">
+          <span class="chip">Gas Sensors</span>
+          <span class="chip">Automation</span>
+          <span class="chip">Safety</span>
+        </div>
+      </div>
+
+      <div class="proj-block">
+        <h3>IoT Green Roof for Urban Heat Reduction</h3>
+        <div class="meta">2025 · Prototype · Temperature, Humidity &amp; Light Sensors</div>
+        <p>
+          Designed a working prototype that monitors environmental conditions via temperature,
+          humidity, and light sensors, and activates smart roof mechanisms to reduce heat in urban
+          settings.
+        </p>
+        <div class="chips">
+          <span class="chip">Sensors</span>
+          <span class="chip">Sustainability</span>
+          <span class="chip">Prototype</span>
+        </div>
+      </div>
+
+      <div class="proj-block">
+        <h3>Home Automation with Arduino, Python &amp; Android</h3>
+        <div class="meta">2024 · Arduino · Android · Voice Assistant</div>
+        <p>
+          Built an Android application integrated with Arduino and a voice assistant to enable
+          automated lighting control, covering the full stack from microcontroller configuration to
+          mobile UI.
+        </p>
+        <div class="chips">
+          <span class="chip">Arduino</span>
+          <span class="chip">Android</span>
+          <span class="chip">Voice Control</span>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="sub-head reveal">Data Analytics</h3>
+    <div class="reveal">
+      <div class="proj-block">
+        <h3>Retail Business Performance &amp; Profitability Analysis</h3>
+        <div class="meta">2025 · SQL · Python · Tableau</div>
+        <p>
+          Built interactive dashboards visualising profitability by category and season, driving a
+          <strong>2.4% margin improvement</strong> through data-driven pricing recommendations.
+        </p>
+        <div class="chips">
+          <span class="chip">SQL</span>
+          <span class="chip">Tableau</span>
+          <span class="chip">Dashboarding</span>
+        </div>
+      </div>
+
+      <div class="proj-block">
+        <h3>Customer Churn Analysis — Telecom</h3>
+        <div class="meta">2025 · Python · Predictive Analytics</div>
+        <p>
+          Translated predictive insights into a Platinum / Gold / Silver / Bronze segmentation
+          strategy, enabling targeted marketing and optimised retention budget allocation toward
+          high-value customer segments.
+        </p>
+        <div class="chips">
+          <span class="chip">Segmentation</span>
+          <span class="chip">Prediction</span>
+          <span class="chip">Strategy</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== EXPERIENCE ===== -->
+<section id="experience">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="tag">Experience</span>
+      <h2>Where I've Worked</h2>
+    </div>
+    <div class="timeline reveal">
+
+      <div class="tl-item">
+        <h3>Part-Time Robotics &amp; IoT Tutor</h3>
+        <div class="where">CodeBotix (Startup) · Jan 2026 – Present</div>
+        <ul>
+          <li>Deliver structured and engaging lessons on robotics and IoT to school students.</li>
+          <li>Design and facilitate hands-on projects using Arduino, sensors, and basic programming.</li>
+          <li>Promote critical thinking, creativity, and problem-solving through project-based teaching.</li>
+        </ul>
+      </div>
+
+      <div class="tl-item">
+        <h3>AI &amp; Computer Teacher</h3>
+        <div class="where">Giridhanva School (CBSE), Bangalore · May 2025 – Nov 2025</div>
+        <ul>
+          <li>Taught AI fundamentals and computer science through practical, activity-based lessons.</li>
+          <li>Designed lesson plans and hands-on exercises that strengthened students' digital literacy and problem-solving skills.</li>
+        </ul>
+      </div>
+
+      <div class="tl-item">
+        <h3>Data Analyst Intern</h3>
+        <div class="where">Elevate Labs · Dec 2025 · 🏆 Best Performer Award</div>
+        <ul>
+          <li>Completed a hands-on internship on real-world data analysis tasks, demonstrating strong analytical and problem-solving skills.</li>
+          <li>Recognised for exceptional performance, dedication, and professionalism.</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== PUBLICATIONS ===== -->
+<section id="research">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="tag">Research</span>
+      <h2>Publications &amp; Certifications</h2>
+    </div>
+    <div class="list-grid reveal">
+      <div class="mini"><b>IoT-Driven RFID Authentication in Pharma Logistics</b><span>Springer</span></div>
+      <div class="mini"><b>Revolutionizing Kitchen Safety with IoT-Powered Solutions</b><span>IEEE · 2024</span></div>
+      <div class="mini"><b>AI + IoT Aircraft Cabin Safety Monitoring System</b><span>IEEE</span></div>
+      <div class="mini"><b>AI + IoT Portable Intruder Detection System</b><span>IEEE</span></div>
+      <div class="mini"><b>Basics of Business Communication</b><span>Infosys</span></div>
+      <div class="mini"><b>Learn Figma 2025: Basics to First Design Project</b><span>Udemy</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== EDUCATION & AWARDS ===== -->
+<section id="education">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="tag">Background</span>
+      <h2>Education &amp; Achievements</h2>
+    </div>
+    <div class="list-grid reveal">
+      <div class="card">
+        <h3>B.Tech — Computer Science (IoT)</h3>
+        <div class="meta">2022 – 2026 · CGPA 8.14</div>
+        <p>Kalasalingam Academy of Research and Education (KARE)</p>
+      </div>
+      <div class="card">
+        <h3>Awards &amp; Competitions</h3>
+        <div class="meta">Selected Highlights</div>
+        <p style="line-height: 1.8;">
+          🥉 3rd Prize — Innovative to Integrate Challenge (MLSC, KARE)<br>
+          🏁 Finalist — Model Mindstrom 2k24<br>
+          💻 Participant — 24hr Industrial Hackathon (IIT)<br>
+          🎯 Participant — Engineer's Day Coding Contest, CodeSolo
+        </p>
+      </div>
+      <div class="card">
+        <h3>Workshops &amp; Training</h3>
+        <div class="meta">Technical Development</div>
+        <p>IoT Fundamentals · Intelligent Sensors · AKASH–VAAYUSASTRA Aerospace Conference Workshop (KARE)</p>
+      </div>
+      <div class="card">
+        <h3>Schooling</h3>
+        <div class="meta">CBSE</div>
+        <p>12th — 66% (2022)<br>10th — 74% (2020)</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section id="contact">
+  <div class="wrap">
+    <div class="contact reveal">
+      <h2>Let's build something useful</h2>
+      <p>
+        I'm actively looking for opportunities in IoT, robotics, and embedded systems.
+        If you have a role or a project that fits, I'd love to hear from you.
+      </p>
+      <div class="contact-links">
+        <a class="btn btn-primary" href="mailto:sharmilaasharmilaa11@gmail.com">sharmilaasharmilaa11@gmail.com</a>
+        <a class="btn btn-ghost" href="tel:+918807811362">+91 88078 11362</a>
+        <a class="btn btn-ghost" href="https://github.com/SharmilaaB" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">© 2026 Sharmilaa B · Chennai, India</div>
+</footer>
+
+<script>
+  // Mobile nav
+  const toggle = document.getElementById('navToggle');
+  const links  = document.getElementById('navLinks');
+  toggle.addEventListener('click', () => links.classList.toggle('open'));
+  links.querySelectorAll('a').forEach(a =>
+    a.addEventListener('click', () => links.classList.remove('open'))
+  );
+
+  // Scroll reveal
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
